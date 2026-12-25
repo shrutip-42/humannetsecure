@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>url Analyzer</title>
+    <link rel="stylesheet" href="url1.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="pagebgcolor">
+    <div class="page">
+    
+<!-- Navbar -->
+<nav class="navbar">
+
+     <div class="logo">
+        <h2>
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>HumanNet Secure</span>
+    </h2>
+     </div>
+
+    <ul class="nav-links">
+       <li><a href="index1.html"><i class="fa-solid fa-home"></i>Home</a></li>
+       <li><a href= "#icon"><i class="fa-solid fa-link"></i> Fake URL</a></li>
+       <li><a href="HEoption.html"><i class="fa-solid fa-user-shield"></i> Human Error</a></li>
+       <li><a href="file_an.html"><i class="fa-solid fa-link"></i> File Analysis</a></li>
+       <li><a href="qr_code.html"><i class="fa-solid fa-link"></i> QR Detector</a></li>
+       <li><a href="DFpics.html"><i class="fa-solid fa-robot"></i> Deepfake Image</a></li>
+    </ul>
+</nav>
+
+<!-- Icon -->
+<div class="top-icon" id="icon">
+<i class="fa-solid fa-link"></i>
+</div>
+
+<!-- Heading -->
+<h1>Advanced URL Threat Detection</h1>
+
+<p class="subtitle">
+Analysis to identify phishing, malware, and malicious links
+with url threat intelligence
+</p>
+
+<!-- White Box -->
+<nav class="scanborder">
+  <div class="scan-box">
+    <h3><i class="fa-solid fa-shield"></i> URL Security Scan</h3>
+    <label>Enter URL to Analyze</label>
+    <input type="text" id="urlInput" placeholder="https://google.com/">
+    <button class="scan-btn" onclick="scanURL()">
+      <i class="fa-solid fa-magnifying-glass"></i> Scan URL for Threats
+    </button>
+    <div id="scanResult" class="result-box">Waiting for scan...</div>
+  </div>
+</nav>
+
+</div>
+
+<!--------------drawer----------------------->
+
+<div class="drawer">
+
+<!-- TABS -->
+
+<div class="tabs">
+<button class="active">Threat Analysis</button>
+</div>
+
+
+<!-- THREAT ANALYSIS SECTION -->
+
+<div class="analysis-section">
+
+<!-- GRAPH CARD -->
+
+<div class="card">
+<h3>Security Profile</h3>
+<div class="graph">
+<canvas id="securityChart"></canvas>
+</div>
+</div>
+
+
+<!-- THREAT INDICATORS -->
+
+<div class="card">
+
+<h3>Threat Indicators</h3>
+
+<div class="indicator">
+<span>Phishing Risk</span>
+<span id="phishingText">0%</span>
+</div>
+
+<div class="bar">
+<div class="progress phishing" id="phishingBar"></div>
+</div>
+
+<div class="indicator">
+<span>Malware Risk</span>
+<span id="malwareText">0%</span>
+</div>
+
+<div class="bar">
+<div class="progress malware" id="malwareBar"></div>
+</div>
+
+<div class="indicator">
+<span>Spam Likelihood</span>
+<span id="spamText">0%</span>
+</div>
+
+<div class="bar">
+<div class="progress spam" id="spamBar"></div>
+</div>
+
+<div class="indicator">
+<span>Suspicious Activity</span>
+<span id="suspiciousText">0%</span>
+</div>
+
+<div class="bar">
+<div class="progress suspicious" id="suspiciousBar"></div>
+</div>
+</div>
+</div>
+
+
+<!-- HISTORY SECTION 
+
+<div class="history-section">
+   <div class="tabs"><button>Scan History</button></div> 
+<h3>Scan History</h3>
+
+<ul>
+<li>https://google.com</li>
+<li>https://example.com</li>
+<li>https://suspicious-site.xyz</li>
+</ul>
+</div>
+</div>-->
+</div> .
+
+<script>
+
+let chart;
+
+function createChart(phishing, malware, spam, suspicious){
+
+const ctx = document.getElementById('securityChart').getContext('2d');
+
+if(chart){
+chart.destroy();
+}
+
+chart = new Chart(ctx, {
+type: 'pie',
+data: {
+labels: ['Phishing Risk', 'Malware Risk', 'Spam Likelihood', 'Suspicious Activity'],
+datasets: [{
+data: [phishing, malware, spam, suspicious],
+backgroundColor: [
+'#8b5cf6',
+'#f97316',
+'#facc15',
+'#6366f1'
+]
+}]
+},
+options:{
+responsive:true,
+plugins:{
+legend:{
+position:'bottom'
+}
+}
+}
+});
+}
+
+function scanURL(){
+
+console.log("Scan button clicked");
+
+let url = document.getElementById("urlInput").value;
+
+if(url === ""){
+alert("Please enter a URL first");
+return;
+}
+
+document.getElementById("phishingText").innerText="Scanning...";
+document.getElementById("malwareText").innerText="Scanning...";
+document.getElementById("spamText").innerText="Scanning...";
+document.getElementById("suspiciousText").innerText="Scanning...";
+
+fetch("http://127.0.0.1:5000/predict", {
+
+method: "POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body: JSON.stringify({
+url: url
+})
+
+})
+
+.then(response => response.json())
+
+.then(data =>{
+
+console.log(data);
+
+let result = data.prediction;
+
+let resultBox = document.getElementById("scanResult");
+
+if(result === "Phishing Website"){
+    resultBox.innerHTML = "🔴 Phishing Website Detected";
+    resultBox.className = "result-box danger";
+}
+else{
+    resultBox.innerHTML = "🟢 Legitimate Website";
+    resultBox.className = "result-box safe";
+}
+
+/* Fake demo risk values */
+
+let phishing, malware, spam, suspicious;
+
+if(result === "Phishing Website"){
+    phishing = 80;
+    malware = 40;
+    spam = 60;
+    suspicious = 70;
+}
+else{
+    phishing = 10;
+    malware = 5;
+    spam = 10;
+    suspicious = 5;
+}
+
+createChart(phishing, malware, spam, suspicious);
+
+/* Update bars */
+
+document.getElementById("phishingBar").style.width = phishing + "%";
+document.getElementById("malwareBar").style.width = malware + "%";
+document.getElementById("spamBar").style.width = spam + "%";
+document.getElementById("suspiciousBar").style.width = suspicious + "%";
+
+/* Update text */
+
+document.getElementById("phishingText").innerText = phishing + "%";
+document.getElementById("malwareText").innerText = malware + "%";
+document.getElementById("spamText").innerText = spam + "%";
+document.getElementById("suspiciousText").innerText = suspicious + "%";
+
+})
+
+.catch(error =>{
+console.error("Error:", error);
+});
+
+}
+
+</script>
+</body>
+</html>

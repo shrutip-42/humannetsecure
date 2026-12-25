@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Human Error Quiz</title>
+
+<link rel="stylesheet" href="human2.css">
+
+<!-- Chart libraries -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="quiz-container">
+
+<h2>Human Error Awareness Quiz</h2>
+<h3>employees (Level:moderate)</h3>
+<form id="quizForm">
+
+<div class="question">
+<p>1. You receive an email from “HR” asking for bank details urgently. What should you do?</p>
+<label><input type="radio" name="q1" value="wrong"> Send details quickly</label>
+<label><input type="radio" name="q1" value="correct">Verify via official channel</label>
+<label><input type="radio" name="q1" value="wrong">  Reply asking why</label>
+</div>
+
+<div class="question">
+<p>2. Which is safest?</p>
+<label><input type="radio" name="q2" value="correct"> Checking URL before login  </label>
+<label><input type="radio" name="q2" value="wrong"> Clicking shortened links</label>
+<label><input type="radio" name="q2" value="wrong"> Sharing OTP</label>
+</div>
+
+<div class="question">
+<p>3. Spear phishing targets:</p>
+<label><input type="radio" name="q3" value="wrong"> Kids only</label>
+<label><input type="radio" name="q3" value="wrong"> Random people</label>
+<label><input type="radio" name="q3" value="correct"> Specific individuals/employees </label>
+</div>
+
+<div class="question">
+<p>4. MFA stands for:</p>
+<label><input type="radio" name="q4" value="wrong"> Mail Forward Alert</label>
+<label><input type="radio" name="q4" value="correct"> Multi-Factor Authentication</label>
+<label><input type="radio" name="q4" value="wrong"> Main File Access</label>
+</div>
+
+<div class="question">
+<p>5. Company password should be changed:</p>
+<label><input type="radio" name="q5" value="correct"> Regularly </label>
+<label><input type="radio" name="q5" value="wrong"> Only if hacked</label>
+<label><input type="radio" name="q5" value="wrong"> Never</label>
+</div>
+
+<div class="question">
+<p>6. Strong password example:</p>
+<label><input type="radio" name="q6" value="wrong"> password123</label>
+<label><input type="radio" name="q6" value="wrong"> birthday</label>
+<label><input type="radio" name="q6" value="correct"> MyDog@2025! </label>
+</div>
+
+<button type="button" onclick="calculateResult()">Submit Quiz</button>
+
+</form>
+
+<div class="chart-box">
+<h3>Performance Chart</h3>
+
+<div class="chart-labels">
+<span>poor</span>
+<span>ok</span>
+<span>can do better</span>
+<span>good</span>
+<span>excellent</span>
+</div>
+
+<canvas id="resultChart"></canvas>
+<p id="resultMessage" class="result-message"></p>
+</div>
+
+</div>
+
+<script src="human2.js"></script>
+
+</body>
+</html>

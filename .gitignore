@@ -1,0 +1,10 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pth
+*.pkl
+*.exe
+.env
+**/uploads/*
+!**/uploads/.gitkeep

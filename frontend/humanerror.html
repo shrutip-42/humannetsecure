@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Human Error Quiz</title>
+
+<link rel="stylesheet" href="humanerror.css">
+
+<!-- Chart libraries -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="quiz-container">
+
+<h2>Human Error Awareness Quiz</h2>
+<h3>Student version (Level:basic)</h3>
+<form id="quizForm">
+
+<div class="question">
+<p>1. You receive an email saying “Your Instagram account will be deleted. Click here to verify.” What should you do?</p>
+<label><input type="radio" name="q1" value="wrong"> Click immediately</label>
+<label><input type="radio" name="q1" value="correct"> Ignore and delete the email</label>
+<label><input type="radio" name="q1" value="wrong"> Forward to friends</label>
+</div>
+
+<div class="question">
+<p>2. Which of the following is a sign of phishing?</p>
+<label><input type="radio" name="q2" value="correct"> Email from unknown sender asking for password </label>
+<label><input type="radio" name="q2" value="wrong"> Email with attachment from teacher</label>
+<label><input type="radio" name="q2" value="wrong"> Email from friend</label>
+</div>
+
+<div class="question">
+<p>3. A website link looks like: www.paytm-secure-login.xyz. What does this indicate?</p>
+<label><input type="radio" name="q3" value="wrong"> Government website</label>
+<label><input type="radio" name="q3" value="wrong"> Shopping website</label>
+<label><input type="radio" name="q3" value="correct"> Suspicious website</label>
+</div>
+
+<div class="question">
+<p>4. Phishing emails usually create:</p>
+<label><input type="radio" name="q4" value="wrong"> No subject</label>
+<label><input type="radio" name="q4" value="correct"> Urgency or fear </label>
+<label><input type="radio" name="q4" value="wrong"> Fun messages</label>
+</div>
+
+<div class="question">
+<p>5. A friend sends a file unexpectedly. First step?</p>
+<label><input type="radio" name="q5" value="correct"> Scan/verify before opening</label>
+<label><input type="radio" name="q5" value="wrong"> Forward to others</label>
+<label><input type="radio" name="q5" value="wrong"> Open it</label>
+</div>
+
+<div class="question">
+<p>6. Strong password example:</p>
+<label><input type="radio" name="q6" value="wrong"> password123</label>
+<label><input type="radio" name="q6" value="wrong"> birthday</label>
+<label><input type="radio" name="q6" value="correct"> MyDog@2025! </label>
+</div>
+
+<button type="button" onclick="calculateResult()">Submit Quiz</button>
+
+</form>
+
+<div class="chart-box">
+<h3>Performance Chart</h3>
+
+<div class="chart-labels">
+<span>poor</span>
+<span>ok</span>
+<span>can do better</span>
+<span>good</span>
+<span>excellent</span>
+</div>
+
+<canvas id="resultChart"></canvas>
+<p id="resultMessage" class="result-message"></p>
+</div>
+
+</div>
+
+<script src="humanerror.js"></script>
+
+</body>
+</html>

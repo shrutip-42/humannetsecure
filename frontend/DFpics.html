@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI picture detection</title>
+
+
+    <link rel="stylesheet"
+          href="DFpics.css">
+
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+</head>
+
+
+<body>
+
+
+<div class="pagebgcolor">
+
+
+    <div class="page">
+
+
+        <!-- Navbar -->
+
+        <nav class="navbar">
+
+            <div class="logo">
+                <h2>
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>HumanNet Secure</span>
+                </h2>
+
+            </div>
+
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="index1.html">
+                        <i class="fa-solid fa-home"></i>
+                        Home
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="url1.html">
+                        <i class="fa-solid fa-link"></i>
+                        Fake URL
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="HEoption.html">
+                        <i class="fa-solid fa-user-shield"></i>
+                        Human Error
+                    </a>
+                </li>
+
+                <li>
+                    <a href="file_an.html">
+                        <i class="fa-solid fa-file-shield"></i>
+                        File Analysis
+                    </a>
+                </li>
+
+                <li>
+                    <a href="qr_code.html">
+                        <i class="fa-solid fa-robot"></i>
+                        QR Detector                    
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="#dfpics">
+                        <i class="fa-solid fa-robot"></i>
+                            Deepfake Image
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+
+
+        <!-- Icon -->
+
+        <div class="top-icon" id="dfpics">
+
+            <i class="fa-solid fa-image"></i>
+
+        </div>
+
+
+
+        <!-- Heading -->
+
+        <h1>
+            Identify deep fake photos.
+        </h1>
+
+
+        <p class="subtitle">
+
+            Analyse photos to check if they are fake or not.
+
+        </p>
+
+
+
+        <!-- White Box -->
+
+        <nav class="scanborder">
+
+            <div class="scan-box">
+
+
+                <h3>
+
+                    <i class="fa-solid fa-image"></i>
+
+                    Deepfake Image Scan
+
+                </h3>
+
+
+                <label>
+                    Upload image to Analyze
+                </label>
+
+
+                <input
+                    type="file"
+                    id="fileInput"
+                    accept=".jpg, .jpeg, .png, .webp"
+                >
+
+
+                <button
+                    type="button"
+                    class="scan-btn"
+                    onclick="scanFile()"
+                >
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    Scan image
+
+                </button>
+
+
+                <!-- MAIN RESULT -->
+
+                <div
+                    id="fakeResult"
+                    class="result-box"
+                >
+
+                    Waiting for scan...
+
+                </div>
+
+
+            </div>
+
+        </nav>
+
+
+    </div>
+
+
+
+    <!--------------drawer----------------------->
+
+
+    <div class="drawer">
+
+
+        <!-- TABS -->
+
+
+        <div class="tabs">
+
+            <button class="active">
+
+                Threat Analysis
+
+            </button>
+
+        </div>
+
+
+
+        <!-- THREAT ANALYSIS SECTION -->
+
+
+        <div class="analysis-section">
+
+
+            <!-- THREAT INDICATORS -->
+
+
+            <div class="card">
+
+
+                <h3>
+                    Threat Indicators
+                </h3>
+
+
+                <!-- IMAGE AUTHENTICITY -->
+
+                <div class="indicator">
+
+                    <span>
+                        Image Authenticity
+                    </span>
+
+                    <span id="authenticityResult">
+                        Not Scanned
+                    </span>
+
+                </div>
+
+
+
+                <!-- CONFIDENCE -->
+
+                <div class="indicator">
+
+                    <span>
+                        Confidence
+                    </span>
+
+                    <span id="confidenceResult">
+                        Not Scanned
+                    </span>
+
+                </div>
+
+
+
+                <!-- FILE NAME -->
+
+                <div class="indicator">
+
+                    <span>
+                        File Name
+                    </span>
+
+                    <span id="fileNameResult">
+                        Not Scanned
+                    </span>
+
+                </div>
+
+
+
+                <!-- FILE TYPE -->
+
+                <div class="indicator">
+
+                    <span>
+                        File Type
+                    </span>
+
+                    <span id="fileTypeResult">
+                        Not Scanned
+                    </span>
+
+                </div>
+
+
+
+                <!-- ANALYSIS STATUS -->
+
+                <div class="indicator">
+
+                    <span>
+                        Analysis Status
+                    </span>
+
+                    <span id="statusResult">
+                        Not Scanned
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div><!-- bgcolor -->
+
+
+
+<!-- JAVASCRIPT -->
+
+<script src="DFpics.js"></script>
+
+
+</body>
+
+</html>

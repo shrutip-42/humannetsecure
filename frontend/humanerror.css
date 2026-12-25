@@ -1,0 +1,105 @@
+body{
+font-family: Arial;
+background:#ccd1fe;
+display:flex;
+justify-content:center;
+
+padding:40px;
+}
+
+.quiz-container{
+padding:20px;
+width:800px;
+border-radius:30px;
+box-shadow:0 0 10px rgba(56, 76, 189, 0.2);
+background: linear-gradient(180deg, white, rgb(222, 243, 254));
+}
+
+.question{
+margin-bottom:20px;
+}
+
+label{
+display:block;
+margin:5px 0;
+}
+
+button{
+padding:10px 20px;
+background:#939efb;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+.chart-box{
+margin-top:30px;
+padding-left:10px;
+width: 550px;
+padding:30px;
+background:#fff;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.15);
+text-align: center;
+}
+
+canvas{
+width:90% !important;
+height:260px !important;
+padding-left: 30px;
+}
+
+/* labels above chart */
+
+.chart-labels{
+display:flex;
+justify-content:space-between;
+margin-bottom:-20px;
+font-size:14px;
+color:#444;
+}
+
+/* individual label boxes */
+
+.chart-labels span{
+background:white;
+padding:6px 12px;
+border-radius:8px;
+font-size:14px;
+color:#333;
+box-shadow:0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* slight positioning adjustment for better layout */
+
+.chart-labels span:nth-child(1){
+transform:translateY(80px);
+}
+
+.chart-labels span:nth-child(2){
+transform:translateY(40px);
+}
+
+.chart-labels span:nth-child(3){
+transform:translateY(15px);
+}
+
+.chart-labels span:nth-child(4){
+transform:translateY(40px);
+}
+
+.chart-labels span:nth-child(5){
+transform:translateY(80px);
+}
+/* result message */
+
+.result-message{
+margin-top:15px;
+font-weight:bold;
+font-size:16px;
+}

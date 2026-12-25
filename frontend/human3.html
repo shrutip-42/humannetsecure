@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Human Error Quiz</title>
+
+<link rel="stylesheet" href="human3.css">
+
+<!-- Chart libraries -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="quiz-container">
+
+<h2>Human Error Awareness Quiz</h2>
+<h3>Admin (Level:Hard)</h3>
+<form id="quizForm">
+
+<div class="question">
+<p>1. CEO requests urgent wire transfer via email. Action?</p>
+<label><input type="radio" name="q1" value="wrong"> Process immediately</label>
+<label><input type="radio" name="q1" value="correct"> Verify via secondary channel </label>
+<label><input type="radio" name="q1" value="wrong"> Reply to email</label>
+</div>
+
+<div class="question">
+<p>2. Which header detail helps detect phishing?</p>
+<label><input type="radio" name="q2" value="correct"> Email routing & domain mismatch</label>
+<label><input type="radio" name="q2" value="wrong"> Signature image</label>
+<label><input type="radio" name="q2" value="wrong"> Font style</label>
+</div>
+
+<div class="question">
+<p>3. Domain spoofing refers to:</p>
+<label><input type="radio" name="q3" value="wrong"> Password reuse</label>
+<label><input type="radio" name="q3" value="wrong"> Slow internet</label>
+<label><input type="radio" name="q3" value="correct"> Fake login page</label>
+</div>
+
+<div class="question">
+<p>4. Best defense against phishing?</p>
+<label><input type="radio" name="q4" value="wrong"> Firewall only</label>
+<label><input type="radio" name="q4" value="correct">User awareness training</label>
+<label><input type="radio" name="q4" value="wrong">Backup system</label>
+</div>
+
+<div class="question">
+<p>5. A friend sends a file unexpectedly. First step?</p>
+<label><input type="radio" name="q5" value="correct"> Encrypting passwords before storage</label>
+<label><input type="radio" name="q5" value="wrong"> Emailing passwords</label>
+<label><input type="radio" name="q5" value="wrong">Saving plain text</label>
+</div>
+
+<div class="question">
+<p>6. Privileged account passwords should be:</p>
+<label><input type="radio" name="q6" value="wrong"> Shared</label>
+<label><input type="radio" name="q6" value="wrong"> Permanent</label>
+<label><input type="radio" name="q6" value="correct"> Stored in PAM vault</label>
+</div>
+
+<button type="button" onclick="calculateResult()">Submit Quiz</button>
+
+</form>
+
+<div class="chart-box">
+<h3>Performance Chart</h3>
+
+<div class="chart-labels">
+<span>poor</span>
+<span>ok</span>
+<span>can do better</span>
+<span>good</span>
+<span>excellent</span>
+</div>
+
+<canvas id="resultChart"></canvas>
+<p id="resultMessage" class="result-message"></p>
+</div>
+
+</div>
+
+<script src="human3.js"></script>
+
+</body>
+</html>

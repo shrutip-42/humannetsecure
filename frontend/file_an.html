@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>file analysis</title>
+    <link rel="stylesheet" href="file_an.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="pagebgcolor">
+    <div class="page">
+    
+<!-- Navbar -->
+<nav class="navbar">
+
+     <div class="logo">
+        <h2>
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>HumanNet Secure</span>
+        </h2>
+     </div>
+
+    <ul class="nav-links">
+       <li><a href="index1.html"><i class="fa-solid fa-home"></i>Home</a></li>
+       <li><a href="url1.html"><i class="fa-solid fa-link"></i> Fake URL</a></li>
+       <li><a href="HEoption.html"><i class="fa-solid fa-user-shield"></i> Human Error</a></li>
+       <li><a href="#file"><i class="fa-solid fa-file-shield"></i> File Analysis</a></li>
+       <li><a href="qr_code.html"><i class="fa-solid fa-qrcode"></i> QR Detector</a></li>
+       <li><a href="DFpics.html"><i class="fa-solid fa-robot"></i> Deepfake Image</a></li>
+    </ul>
+</nav>
+
+<!-- Icon -->
+<div class="top-icon" id="file">
+<i class="fa-solid fa-file"></i>
+</div>
+
+<!-- Heading -->
+<h1>Identify possible file-related threats.</h1>
+
+<p class="subtitle">
+Analysis to identify phishing, malware, and malicious links
+with file threat detection
+</p>
+
+<!-- White Box -->
+<nav class="scanborder">
+  <div class="scan-box">
+    <h3><i class="fa-solid fa-shield"></i> File Security Scan</h3>
+    <label>upload file to Analyze</label>
+    <input type="file" id="fileInput" placeholder="click to select folder/file">
+    <button class="scan-btn" onclick="scanFile()">
+      <i class="fa-solid fa-magnifying-glass"></i> Scan for Threats
+    </button>
+    <div id="scanResult" class="result-box">Waiting for scan...</div>
+  </div>
+</nav>
+
+</div>
+
+<!--------------drawer----------------------->
+
+<div class="drawer">
+
+<!-- TABS -->
+
+<div class="tabs">
+<button class="active">Threat Analysis</button>
+</div>
+
+
+<!-- THREAT ANALYSIS SECTION -->
+
+<div class="analysis-section">
+
+<!-- GRAPH CARD -->
+
+<div class="card">
+<h3>Security Profile</h3>
+<div class="graph">
+<canvas id="securityChart" width="300" height="300"></canvas>
+</div>
+</div>
+
+
+<!-- THREAT INDICATORS -->
+
+<div class="card">
+
+<h3>Threat Indicators</h3>
+
+<div class="indicator">
+<span>Phishing Risk</span>
+<span id="phishingText">0%</span>
+</div>
+
+<div class="bar">
+<div class="progress phishing" id="phishingBar"></div>
+</div>
+
+<div class="indicator">
+<span>Malware Risk</span>
+<span id="malwareText">0%</span>
+</div>
+
+<div class="bar">
+<div class="progress malware" id="malwareBar"></div>
+</div>
+
+<div class="indicator">
+<span>Spam Likelihood</span>
+<span id="spamText">0%</span>
+</div>
+
+<div class="bar">
+<div class="progress spam" id="spamBar"></div>
+</div>
+
+<div class="indicator">
+<span>Suspicious Activity</span>
+<span id="suspiciousText">0%</span>
+</div>
+
+<div class="bar">
+<div class="progress suspicious" id="suspiciousBar"></div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<script>
+
+let securityChart;
+
+// =======================
+// CREATE PIE CHART
+// =======================
+
+function createChart(phishing, malware, spam, suspicious) {
+
+    const ctx = document
+        .getElementById("securityChart")
+        .getContext("2d");
+
+    // Destroy old chart
+    if (securityChart) {
+        securityChart.destroy();
+    }
+
+    securityChart = new Chart(ctx, {
+
+        type: "pie",
+
+        data: {
+
+            labels: [
+                "Phishing",
+                "Malware",
+                "Spam",
+                "Suspicious"
+            ],
+
+            datasets: [{
+
+                label: "Threat Level",
+
+                data: [
+                    phishing,
+                    malware,
+                    spam,
+                    suspicious
+                ],
+
+                backgroundColor: [
+                    "#8b5cf6",
+                    "#f97316",
+                    "#facc15",
+                    "#6366f1"
+                ]
+            }]
+        },
+
+        options: {
+
+            responsive: true
+        }
+    });
+}
+
+// =======================
+// UPDATE INDICATORS
+// =======================
+
+function updateIndicators(
+    phishing,
+    malware,
+    spam,
+    suspicious
+) {
+
+    document.getElementById("phishingBar")
+        .style.width = phishing + "%";
+
+    document.getElementById("malwareBar")
+        .style.width = malware + "%";
+
+    document.getElementById("spamBar")
+        .style.width = spam + "%";
+
+    document.getElementById("suspiciousBar")
+        .style.width = suspicious + "%";
+
+    document.getElementById("phishingText")
+        .innerHTML = phishing + "%";
+
+    document.getElementById("malwareText")
+        .innerHTML = malware + "%";
+
+    document.getElementById("spamText")
+        .innerHTML = spam + "%";
+
+    document.getElementById("suspiciousText")
+        .innerHTML = suspicious + "%";
+}
+
+// =======================
+// MAIN FILE SCAN
+// =======================
+
+async function scanFile() {
+
+    const fileInput =
+        document.getElementById("fileInput");
+
+    const file = fileInput.files[0];
+
+    const resultBox =
+        document.getElementById("scanResult");
+
+    if (!file) {
+
+        resultBox.innerHTML =
+            "Please select a file.";
+
+        return;
+    }
+
+    resultBox.innerHTML = "Scanning...";
+
+    const formData = new FormData();
+
+    formData.append("file", file);
+
+    try {
+
+        const response = await fetch(
+            "http://127.0.0.1:5001/scan_file",
+            {
+                method: "POST",
+                body: formData
+            }
+        );
+
+        const data = await response.json();
+
+        console.log(data);
+
+        let phishing = 1;
+        let malware = 0;
+        let spam = 2;
+        let suspicious = 1;
+
+        // HIGH RISK FILE
+        if (data.result === "HIGH RISK") {
+
+            phishing = 85;
+            malware = 95;
+            spam = 60;
+            suspicious = 90;
+
+            resultBox.className =
+                "result-box danger";
+
+        } else {
+
+            phishing = 1;
+            malware = 0;
+            spam = 2;
+            suspicious = 1;
+
+            resultBox.className =
+                "result-box safe";
+        }
+
+        resultBox.innerHTML =
+        `
+        File: ${data.filename}<br>
+        Extension: ${data.extension}<br>
+        Result: ${data.result}<br>
+        Risk Score: ${data.risk_score}
+        `;
+
+        // Update chart
+        createChart(
+            phishing,
+            malware,
+            spam,
+            suspicious
+        );
+
+        // Update indicators
+        updateIndicators(
+            phishing,
+            malware,
+            spam,
+            suspicious
+        );
+
+    } catch(error) {
+
+        console.log(error);
+
+        resultBox.innerHTML =
+            "Error connecting to backend";
+    }
+}
+
+// Initial empty chart
+createChart(0,0,0,0);
+
+</script>
+
+</body>
+</html>
